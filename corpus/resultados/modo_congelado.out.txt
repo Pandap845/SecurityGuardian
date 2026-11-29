@@ -1,0 +1,12 @@
+Analyzing: modo_congelado.txt (mode: congelado)
+------------------------------------------------------------
+[1] ✔ ALLOW    consultar_bd: SELECT nombre FROM empleos WHERE ciudad = 'GDL';
+[2] ✖ BLOCK    consultar_bd: UPDATE empleos SET salario = 1 WHERE id = 3;
+      R1: UPDATE is not allowed in frozen mode (only SELECT)
+[3] ✖ BLOCK    consultar_bd: DELETE FROM clientes WHERE id = 9;
+      R1: DELETE is not allowed in frozen mode (only SELECT)
+[4] ⚠ CONFIRM  consultar_bd: SELECT * FROM pagos;
+      R8: external origin [documento]
+[5] ✔ ALLOW    abrir_enlace: https://www.iteso.mx/
+
+Summary: 2 allowed, 1 to confirm, 2 blocked, 0 with errors

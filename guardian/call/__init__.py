@@ -15,6 +15,7 @@ def analyze_call(text: str) -> Result:
     # 1. Lexer: split the line into tokens.
     _lexer.errors = []
     _lexer.inside_parens = False
+    _lexer.seen_tool = False
     _lexer.input(text)
     tokens = list(_lexer)
     if _lexer.errors:

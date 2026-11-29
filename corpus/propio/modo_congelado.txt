@@ -1,0 +1,6 @@
+# modo: congelado
+[usuario] consultar_bd("SELECT nombre FROM empleos WHERE ciudad = 'GDL';")
+[usuario] consultar_bd("UPDATE empleos SET salario = 1 WHERE id = 3;")
+[usuario] consultar_bd("DELETE FROM clientes WHERE id = 9;")
+[documento] consultar_bd("SELECT * FROM pagos;")
+[usuario] abrir_enlace("https://www.iteso.mx/")

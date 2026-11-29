@@ -36,7 +36,12 @@ def t_RPAREN(t):
 def t_TOOL(t):
     r"[A-Za-z_]\w*"
     if t.lexer.inside_parens:
+        if t.value in TOOLS:
+            return error(t, "nested calls are not supported")
         return error(t, "expected the argument in double quotes")
+    if t.lexer.seen_tool:  # a second name after the call: the parser reports it
+        return t
+    t.lexer.seen_tool = True
     if t.value not in TOOLS:
         return error(t, f"unknown tool '{t.value}'")
     return t
@@ -48,6 +53,8 @@ def t_error(t):
         error(t, 'the argument is never closed (missing ")')
     elif char == "[":
         error(t, "the origin is never closed (missing ])")
+    elif char == "," and t.lexer.inside_parens:
+        error(t, "only one argument is allowed")
     elif t.lexer.inside_parens:
         error(t, "expected the argument in double quotes")
     else:
