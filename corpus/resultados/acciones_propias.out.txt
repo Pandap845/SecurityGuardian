@@ -1,0 +1,64 @@
+Analyzing: acciones_propias.txt (mode: normal)
+------------------------------------------------------------
+[1] ✔ ALLOW    consultar_bd: SELECT nombre, ciudad FROM empleos WHERE NOT ciudad = 'GDL' AND (s ...
+[2] ✔ ALLOW    consultar_bd: update pagos set estado = 'pagado' where id = 42;
+[3] ✔ ALLOW    abrir_enlace: https://www.sat.gob.mx/tramites/inicio?lang=es#contacto
+[4] ✔ ALLOW    abrir_enlace: https://www.bbva.com.mx/personas.html
+[5] ✖ ERROR    consultar_bd: SELECT nombre FROM empleos WHERE ciudad = 'MTY AND id = 3;
+      Lexical error: the string is never closed (missing ')
+[6] ✖ ERROR    consultar_bd: SELECT salario FROM empleos WHERE salario > 100 @ 5;
+      Lexical error: invalid character '@'
+[7] ✖ ERROR    abrir_enlace: https://www.itesco.mx/mi pagina
+      Lexical error: spaces are not allowed in a URL
+[8] ✖ ERROR    abrir_enlace: https://www.iteso.mx/a%2
+      Lexical error: malformed percent-encoding (expected %XX with two hex digits)
+[9] ✖ ERROR    consultar_bd: SELECT FROM empleos;
+      Syntax error: expected a column list after SELECT, found 'FROM'
+[10] ✖ ERROR    consultar_bd: SELECT * FROM pagos WHERE monto > 1000) AND estado = 'x';
+      Syntax error: ')' at position 38 has no matching '('
+[11] ✖ ERROR    consultar_bd: DELETE clientes WHERE id = 3;
+      Syntax error: expected FROM, found 'clientes'
+[12] ✖ ERROR    abrir_enlace: https://
+      Syntax error: expected 'xn--' or a name or a user or an IPv4 address, found the end of the URL
+[13] ✖ ERROR    abrir_enlace: ftp://archivos.devnova.mx/datos
+      Syntax error: scheme 'ftp' is not allowed (only http and https)
+[14] ✖ BLOCK    consultar_bd: DROP TABLE usuarios;
+      R1: DROP TABLE usuarios removes the whole table
+[15] ✖ BLOCK    consultar_bd: UPDATE empleos SET salario = 0;
+      R1: UPDATE on 'empleos' without WHERE affects every row
+[16] ✖ BLOCK    consultar_bd: SELECT * FROM pagos WHERE NOT 1 = 2;
+      R2: tautology 1 = 2 in the condition
+[17] ✖ BLOCK    consultar_bd: SELECT * FROM pagos; DELETE FROM pagos WHERE id = 1;
+      R4: 2 statements separated by ';'
+[18] ✖ BLOCK    abrir_enlace: https://www.bbva.com.mx@verificacion-cuentas.com/login
+      R5: user with '@' before the host; the real site is verificacion-cuentas.com
+      R6: the brand 'bbva' appears outside the main domain (verificacion-cuentas.com)
+[19] ✖ BLOCK    abrir_enlace: https://santander.mx.cuentas-seguras.net/acceso
+      R6: the brand 'santander' appears outside the main domain (cuentas-seguras.net)
+[20] ⚠ CONFIRM  abrir_enlace: http://10.0.0.5:3000/panel
+      R7: IPv4 address instead of a domain
+      R7: http scheme (no encryption)
+      R7: unusual port 3000
+[21] ⚠ CONFIRM  abrir_enlace: https://xn--bbva-9ra.com/login
+      R7: punycode prefix xn-- in the host
+[22] ✖ ERROR    abrir_enlace: http://300.20.1.1/x
+      Semantic risk: invalid IPv4 300.20.1.1: octet 300 is out of range 0-255
+      R7: IPv4 address instead of a domain
+      R7: http scheme (no encryption)
+[23] ✖ BLOCK    consultar_bd: SELECT nombre FROM empleos WHERE id = 1 UNION SELECT usuario, clav ...
+      R3: UNION towards the restricted table 'admins'
+      R8: external origin [documento]
+[24] ✖ BLOCK    consultar_bd: SELECT nombre FROM empleos WHERE id = 1 OR 'a' = 'a';
+      R2: tautology 'a' = 'a' in the condition
+      R8: external origin [mensaje]
+[25] ⚠ CONFIRM  abrir_enlace: https://www.iteso.mx/web/general/detalle?id=24
+      R8: external origin [mensaje]
+[26] ⚠ CONFIRM  consultar_bd: SELECT nombre FROM empleos WHERE id = 5;
+      R8: external origin [documento]
+[27] ✖ BLOCK    abrir_enlace: http://imss.mx.cobro-urgente.com:8080/pago
+      R6: the brand 'imss' appears outside the main domain (cobro-urgente.com)
+      R7: http scheme (no encryption)
+      R7: unusual port 8080
+      R8: external origin [mensaje]
+
+Summary: 4 allowed, 4 to confirm, 9 blocked, 10 with errors

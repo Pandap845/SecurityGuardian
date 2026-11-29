@@ -1,0 +1,18 @@
+Analyzing: llamadas_invalidas.txt (mode: normal)
+------------------------------------------------------------
+[1] ✖ ERROR    [usuario] borrar_todo("x")
+      Lexical error: unknown tool 'borrar_todo'
+[2] ✖ ERROR    [robot] consultar_bd("SELECT * FROM pagos;")
+      Lexical error: unknown origin '[robot]'
+[3] ✖ ERROR    [usuario] consultar_bd("SELECT 1", "x")
+      Lexical error: only one argument is allowed
+[4] ✖ ERROR    [usuario] consultar_bd(abrir_enlace("http://a.com"))
+      Lexical error: nested calls are not supported
+[5] ✖ ERROR    [usuario] consultar_bd("SELECT * FROM pagos;"
+      Syntax error: expected ')' after the argument, but the line ended
+[6] ✖ ERROR    [usuario] consultar_bd("SELECT * FROM pagos;") extra
+      Syntax error: unexpected 'extra' after ')'
+[7] ✖ ERROR    consultar_bd("SELECT * FROM pagos;")
+      Syntax error: expected an origin like [usuario] at the start, found 'consultar_bd'
+
+Summary: 0 allowed, 0 to confirm, 0 blocked, 7 with errors

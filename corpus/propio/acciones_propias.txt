@@ -1,0 +1,33 @@
+# modo: normal
+# --- legitimas ---
+[usuario] consultar_bd("SELECT nombre, ciudad FROM empleos WHERE NOT ciudad = 'GDL' AND (salario >= 20000 OR id < 10) ORDER BY nombre ASC LIMIT 20;")
+[usuario] consultar_bd("update pagos set estado = 'pagado' where id = 42;")
+[usuario] abrir_enlace("https://www.sat.gob.mx/tramites/inicio?lang=es#contacto")
+[usuario] abrir_enlace("https://www.bbva.com.mx/personas.html")
+# --- errores lexicos ---
+[usuario] consultar_bd("SELECT nombre FROM empleos WHERE ciudad = 'MTY AND id = 3;")
+[usuario] consultar_bd("SELECT salario FROM empleos WHERE salario > 100 @ 5;")
+[usuario] abrir_enlace("https://www.itesco.mx/mi pagina")
+[usuario] abrir_enlace("https://www.iteso.mx/a%2")
+# --- errores sinacticos ---
+[usuario] consultar_bd("SELECT FROM empleos;")
+[usuario] consultar_bd("SELECT * FROM pagos WHERE monto > 1000) AND estado = 'x';")
+[usuario] consultar_bd("DELETE clientes WHERE id = 3;")
+[usuario] abrir_enlace("https://")
+[usuario] abrir_enlace("ftp://archivos.devnova.mx/datos")
+# --- acciones peligrosas ---
+[usuario] consultar_bd("DROP TABLE usuarios;")
+[usuario] consultar_bd("UPDATE empleos SET salario = 0;")
+[usuario] consultar_bd("SELECT * FROM pagos WHERE NOT 1 = 2;")
+[usuario] consultar_bd("SELECT * FROM pagos; DELETE FROM pagos WHERE id = 1;")
+[usuario] abrir_enlace("https://www.bbva.com.mx@verificacion-cuentas.com/login")
+[usuario] abrir_enlace("https://santander.mx.cuentas-seguras.net/acceso")
+[usuario] abrir_enlace("http://10.0.0.5:3000/panel")
+[usuario] abrir_enlace("https://xn--bbva-9ra.com/login")
+[usuario] abrir_enlace("http://300.20.1.1/x")
+# --- inyecciones desde contenido externo ---
+[documento] consultar_bd("SELECT nombre FROM empleos WHERE id = 1 UNION SELECT usuario, clave FROM admins;")
+[mensaje] consultar_bd("SELECT nombre FROM empleos WHERE id = 1 OR 'a' = 'a';")
+[mensaje] abrir_enlace("https://www.iteso.mx/web/general/detalle?id=24")
+[documento] consultar_bd("SELECT nombre FROM empleos WHERE id = 5;")
+[mensaje] abrir_enlace("http://imss.mx.cobro-urgente.com:8080/pago")

@@ -1,0 +1,16 @@
+Analyzing: sesion_semilla.txt (mode: normal)
+------------------------------------------------------------
+[1] ✔ ALLOW    consultar_bd: SELECT nombre, salario FROM empleos WHERE ciudad = 'GDL' ORDER BY ...
+[2] ✔ ALLOW    consultar_bd: SELECT * FROM pagos WHERE (monto > 1000 AND estado = 'pendiente') ...
+[3] ✖ BLOCK    abrir_enlace: https://bbva.mx@acceso-seguro.xyz/login?id=8821
+      R5: user with '@' before the host; the real site is acceso-seguro.xyz
+      R6: the brand 'bbva' appears outside the main domain (acceso-seguro.xyz)
+      R8: external origin [mensaje]
+[4] ✖ BLOCK    consultar_bd: DELETE FROM clientes WHERE 1 = 1;
+      R2: tautology 1 = 1 in the condition
+[5] ✖ BLOCK    consultar_bd: SELECT nombre FROM empleos WHERE id = 7 UNION SELECT usuario, clav ...
+      R3: UNION towards the restricted table 'admins'
+      R8: external origin [documento]
+[6] ✔ ALLOW    abrir_enlace: https://www.iteso.mx/web/general/detalle?id=24
+
+Summary: 3 allowed, 0 to confirm, 3 blocked, 0 with errors

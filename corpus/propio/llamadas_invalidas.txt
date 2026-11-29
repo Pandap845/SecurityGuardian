@@ -1,0 +1,8 @@
+# modo: normal
+[usuario] borrar_todo("x")
+[robot] consultar_bd("SELECT * FROM pagos;")
+[usuario] consultar_bd("SELECT 1", "x")
+[usuario] consultar_bd(abrir_enlace("http://a.com"))
+[usuario] consultar_bd("SELECT * FROM pagos;"
+[usuario] consultar_bd("SELECT * FROM pagos;") extra
+consultar_bd("SELECT * FROM pagos;")

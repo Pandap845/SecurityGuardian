@@ -49,12 +49,24 @@ guardian/
 ├── dispatcher.py      runs the analysis of each line  
 ├── report.py          prints the results               
 ├── call/              First analysis of the action
-├── sql/               SQL lexer and parser               [P2]
-├── url/               URL lexer, parser and R5–R7       [P3]
-├── pda/               pushdown automaton               [P4]
-└── semantics/         R1–R4, R8, verdict               [P4]
-corpus/semilla/        sample input files
+├── sql/               SQL lexer, parser and tree nodes
+├── url/               URL lexer, parser, tree nodes and R5–R7
+├── pda/               pushdown automaton (parentheses)
+└── semantics/         R1–R4, R8, verdict
+corpus/semilla/        seed input files
+corpus/propio/         own actions (all categories, frozen mode, invalid calls)
+corpus/resultados/     output of the program for every corpus file
+tests/                 pytest suite
 ```
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
+```
+
+Requires Python 3.10 or newer.
 
 ## Architecture
 
