@@ -58,7 +58,9 @@ def r2_tautologies(statement) -> list[Finding]:
         elif isinstance(node, Compare):
             truth = constant_truth(node)
             if truth is not None and truth != negated:
-                found.append(block("R2", f"tautology {describe(node)} in the condition"))
+                # Always true; under an odd number of NOTs the comparison itself is always false.
+                shown = f"NOT {describe(node)}" if negated else describe(node)
+                found.append(block("R2", f"tautology {shown} in the condition"))
 
     for where in conditions(statement):
         walk(where, False)

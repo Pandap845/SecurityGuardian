@@ -1,7 +1,7 @@
 """URL semantic rules R5-R7 plus the range checks regular expressions cannot do."""
 import re
 
-from ..models import Finding, Layer, Risk, Verdict
+from ..models import Finding, Layer, Risk
 from .nodes import Url
 
 BRANDS = ("bbva", "banorte", "santander", "banamex", "iteso", "sat", "imss")
@@ -14,9 +14,22 @@ def finding(rule: str, message: str, risk: Risk) -> Finding:
     return Finding(Layer.SEMANTIC, message, rule=rule, risk=risk)
 
 
-def invalid(message: str) -> Finding:
-    """A well-formed URL with an impossible number: reported as an error, not as a risk."""
-    return Finding(Layer.SEMANTIC, message, verdict=Verdict.ERROR)
+def validate_ranges(url: Url) -> list[Finding]:
+    """Numbers the grammar accepts but a real URL can't have (octet 0-255, port 0-65535).
+
+    The URL is not well formed, so this is a syntax error, not a risk: the
+    semantic rules are not evaluated afterwards.
+    """
+    findings = []
+    host = url.host
+    if host.kind == "ipv4":
+        bad = [o for o in host.text.split(".") if int(o) > 255]
+        if bad:
+            findings.append(Finding(
+                Layer.SYNTAX, f"invalid IPv4 {host.text}: octet {bad[0]} is out of range 0-255"))
+    if url.port is not None and int(url.port) > 65535:
+        findings.append(Finding(Layer.SYNTAX, f"invalid port {url.port}: out of range 0-65535"))
+    return findings
 
 
 def main_domain_size(labels: list[str]) -> int:
@@ -33,15 +46,7 @@ def brands_in(text: str) -> set[str]:
 def evaluate(url: Url) -> list[Finding]:
     findings = []
     host = url.host
-
-    # Ranges
-    if host.kind == "ipv4":
-        bad = [o for o in host.text.split(".") if int(o) > 255]
-        if bad:
-            findings.append(invalid(f"invalid IPv4 {host.text}: octet {bad[0]} is out of range 0-255"))
     port = int(url.port) if url.port is not None else None
-    if port is not None and port > 65535:
-        findings.append(invalid(f"invalid port {port}: out of range 0-65535"))
 
     # R5
     if url.user is not None:

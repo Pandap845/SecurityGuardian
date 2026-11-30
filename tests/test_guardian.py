@@ -57,6 +57,9 @@ def test_error_layers():
     assert layers(run("SELECT * FROM t WHERE a = 'x")) == {Layer.LEXICAL}
     assert layers(run("SELECT FROM t;")) == {Layer.SYNTAX}
     assert layers(run("SELECT * FROM t WHERE (a = 1;")) == {Layer.SYNTAX}
+    # Out-of-range numbers make the URL malformed: syntax error, and no rule is evaluated.
+    assert layers(run("http://300.1.1.1/", tool="abrir_enlace", origin="mensaje")) == {Layer.SYNTAX}
+    assert layers(run("https://a.com:70000/", tool="abrir_enlace")) == {Layer.SYNTAX}
 
 
 def test_precedence_not_and_or():

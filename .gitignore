@@ -2,3 +2,8 @@ __pycache__/
 .venv/
 parsetab.py
 parser.out
+
+# Local working material (not part of the code)
+diagrams/
+lcall_prompt.md
+presentation/
